@@ -245,7 +245,8 @@
   }
 
   // ケーキのどこを触っても、いちばん近いろうそくが消える
-  svg.addEventListener('pointerdown', (e) => {
+  // スクロールしようと触っただけで消えないよう、タップ（click）で判定する
+  svg.addEventListener('click', (e) => {
     if (state !== 'lit') return;
     const p = toSvgPoint(e);
     let best = null;
@@ -269,10 +270,14 @@
   });
 
   // ブラウザは操作があるまで音声を止めていることがあるので、最初のタップで起こす
-  window.addEventListener('pointerdown', () => {
+  // （タッチの場合は pointerdown では起こせないので、指を離したときにも試す）
+  const wakeAudio = () => {
     const ctx = getAudioCtx();
     if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
-  }, { capture: true });
+  };
+  for (const type of ['pointerdown', 'pointerup', 'click']) {
+    window.addEventListener(type, wakeAudio, { capture: true });
+  }
 
   // ---------- 毎フレームの更新 ----------
 
@@ -528,6 +533,13 @@
   })();
 
   // ---------- はじまり ----------
+
+  // 実際に見えている高さでレイアウトする（下のバーが重なるブラウザ対策）
+  const fitHeight = () => {
+    document.documentElement.style.setProperty('--app-h', `${window.innerHeight}px`);
+  };
+  fitHeight();
+  window.addEventListener('resize', fitHeight);
 
   fillGreeting();
   $('photo').src = theme.photo;

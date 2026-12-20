@@ -37,19 +37,25 @@
   --share-border: rgba(214, 178, 110, .75);
 }
 
+/* 画面の高さ。svh を信用できないアプリ内ブラウザもあるので、app.js が実際の高さで上書きする */
+:root { --app-h: 100vh; }
+@supports (height: 100svh) {
+  :root { --app-h: 100svh; }
+}
+
 * { box-sizing: border-box; }
 
 html, body {
   margin: 0;
-  height: 100%;
+  min-height: 100%;
   background: var(--bg);
+  overflow-x: hidden;
 }
 
 body {
   color: var(--text);
   font-family: var(--serif);
-  overflow: hidden;
-  overflow-x: hidden;
+  /* ブラウザの下のバーに隠れても、スクロールすれば見えるようにする */
   -webkit-tap-highlight-color: transparent;
   -webkit-user-select: none;
   user-select: none;
@@ -92,12 +98,13 @@ body {
 .stage {
   position: relative;
   z-index: 1;
-  height: 100vh;
-  height: 100svh;
+  min-height: var(--app-h);
+  overflow-x: clip;
   display: flex;
   flex-direction: column;
   align-items: center;
   padding-top: max(16px, env(safe-area-inset-top));
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
 }
 
 .top {
@@ -135,8 +142,7 @@ body {
   position: relative;
   flex: none;
   /* 縦長の画面では左右を少しはみ出させて、ケーキを大きく見せる */
-  width: min(600px, max(100vw, 64vh * .7457), (100vh - 250px) * .7457);
-  width: min(600px, max(100vw, 64svh * .7457), (100svh - 250px) * .7457);
+  width: min(600px, max(100vw, var(--app-h) * .64 * .7457), (var(--app-h) - 250px) * .7457);
 }
 
 .photo {
@@ -201,10 +207,11 @@ body {
   cursor: pointer;
 }
 
+/* ボタンは画面の下に固定。ブラウザのバーがページに重なる機種でも隠れないようにする */
 .actions {
-  position: absolute;
+  position: fixed;
   left: 50%;
-  bottom: max(5%, env(safe-area-inset-bottom));
+  bottom: max(24px, calc(env(safe-area-inset-bottom) + 12px));
   transform: translateX(-50%);
   z-index: 6;
   display: flex;

@@ -427,3 +427,7 @@ body {
   .flicker, .glow, .prompt { animation: none; }
   .celebration.is-shown .name span { animation-duration: .01s; animation-delay: .3s; }
 }
+
+/* 利用規約へのリンク（目立たせない） */
+.legal { text-align: center; font-size: 11px; opacity: .6; margin: 16px 0 8px; }
+.legal a { color: inherit; }

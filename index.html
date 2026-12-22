@@ -16,6 +16,19 @@
       document.documentElement.dataset.theme = /^choco/.test(t || '') ? 'chocolate' : 'strawberry';
     })();
   </script>
+  <!-- アクセス解析（Google アナリティクス）。名前・メッセージが入った URL の後ろの部分（?以降）は送らない。UTM だけ残す -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VST1Q33NYH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    (function () {
+      var q = new URLSearchParams(location.search), keep = new URLSearchParams();
+      q.forEach(function (v, k) { if (/^utm_/.test(k)) keep.set(k, v); });
+      var s = keep.toString();
+      gtag('config', 'G-VST1Q33NYH', { page_location: location.origin + location.pathname + (s ? '?' + s : ''), page_referrer: document.referrer ? new URL(document.referrer).origin + '/' : '' });
+    })();
+  </script>
 </head>
 <body class="is-lit">
   <div class="backdrop" id="backdrop" aria-hidden="true"></div>
@@ -76,6 +89,7 @@
     <p class="hint" id="hint" aria-live="polite"></p>
   </main>
 
+  <footer class="legal"><a href="https://maimiura.github.io/policies/apps/birthday-cake/" target="_blank" rel="noopener">利用規約・プライバシー</a></footer>
   <script src="app.js"></script>
 </body>
 </html>

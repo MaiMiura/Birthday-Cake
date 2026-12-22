@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap">
   <style>
+    .legal { text-align: center; font-size: 12px; opacity: .6; margin: 24px 0 8px; }
+    .legal a { color: inherit; }
     :root { --ink: #4a2340; --accent: #e0457b; --line: #ead7df; }
     * { box-sizing: border-box; }
     body {
@@ -71,6 +73,19 @@
     .primary { background: var(--ink); color: #fff; }
     .secondary { background: #fff; color: var(--ink); border: 1.5px solid var(--ink) !important; }
   </style>
+  <!-- アクセス解析（Google アナリティクス）。名前・メッセージが入った URL の後ろの部分（?以降）は送らない。UTM だけ残す -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VST1Q33NYH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    (function () {
+      var q = new URLSearchParams(location.search), keep = new URLSearchParams();
+      q.forEach(function (v, k) { if (/^utm_/.test(k)) keep.set(k, v); });
+      var s = keep.toString();
+      gtag('config', 'G-VST1Q33NYH', { page_location: location.origin + location.pathname + (s ? '?' + s : ''), page_referrer: document.referrer ? new URL(document.referrer).origin + '/' : '' });
+    })();
+  </script>
 </head>
 <body>
   <main>
@@ -98,7 +113,9 @@
         <button type="button" class="secondary" id="share" hidden>共有する</button>
         <a class="secondary" id="preview" target="_blank" rel="noopener">プレビュー</a>
       </div>
+      <p class="note">リンクには名前とメッセージがそのまま入ります。リンクを知っている人は、だれでも内容を見られます。</p>
     </div>
+    <p class="legal"><a href="https://maimiura.github.io/policies/apps/birthday-cake/" target="_blank" rel="noopener">利用規約・プライバシー</a></p>
   </main>
 
   <script>

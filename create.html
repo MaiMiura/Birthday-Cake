@@ -96,8 +96,10 @@
     <input id="name" maxlength="40" placeholder="例：はなこ" autocomplete="off">
 
     <label for="msg">お祝いメッセージ</label>
-    <textarea id="msg" maxlength="400" placeholder="生まれてきてくれてありがとう。&#10;素敵な一年になりますように！"></textarea>
-    <p class="note">空欄のときは上のメッセージが表示されます。</p>
+    <!-- 定型文は薄い見本（placeholder）ではなく本文として入れておく。見本だと Android などで書き換えられないため -->
+    <textarea id="msg" maxlength="400">生まれてきてくれてありがとう。
+素敵な一年になりますように！</textarea>
+    <p class="note">自由に書き換えられます。</p>
 
     <fieldset class="themes">
       <legend>ケーキ</legend>
@@ -122,6 +124,7 @@
     (() => {
       const $ = (id) => document.getElementById(id);
       const base = new URL(location.protocol === 'file:' ? 'index.html' : './', location.href);
+      const defaultMsg = $('msg').value.trim();
 
       function build() {
         const url = new URL(base);
@@ -129,7 +132,8 @@
         const msg = $('msg').value.trim();
         const theme = document.querySelector('input[name="theme"]:checked').value;
         if (name) url.searchParams.set('name', name);
-        if (msg) url.searchParams.set('msg', msg);
+        // 定型文のままなら URL に入れない（ケーキの画面が同じ文を出す）
+        if (msg && msg !== defaultMsg) url.searchParams.set('msg', msg);
         url.searchParams.set('theme', theme);
         return url.toString();
       }
